@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plateforme de visualisation des structures de santé de Dakar</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #201a3d;
+            color: #333;
+        }
+
+        /* ── BARRE DE NAVIGATION ── */
+        #navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: #201a3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 24px;
+        }
+
+        #navbar button {
+            background: transparent;
+            border: 1px solid rgba(13, 129, 187, 0.4);
+            color: #7ecfee;
+            border-radius: 6px;
+            padding: 7px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+
+        #navbar button:hover {
+            background: rgba(13, 129, 187, 0.25);
+            border-color: #0d81bb;
+            color: #ffffff;
+        }
+
+        #navbar button.active {
+            background: #0d81bb;
+            border-color: #0d81bb;
+            color: #ffffff;
+            font-weight: bold;
+        }
+
+        /* ── CONTENU ── */
+        .page-wrap {
+            margin-top: 60px;
+            padding: 5px;
+        }
+
+        section {
+            display: none;
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        header {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 5px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        h1 { color: #0d81bb; text-align: center; }
+        h2 { color: #0d81bb; text-align: center; margin-bottom: 14px; }
+        h3 { color: #0d81bb; margin-top: 18px; margin-bottom: 8px; }
+
+        p { line-height: 1.6; margin-bottom: 10px; }
+        span { color: red; font-weight: bold; }
+
+        img {
+            max-width: 10%;
+            border: 2px solid #333;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        a { color: #006699; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        ul { list-style-type: square; padding-left: 20px; margin-bottom: 10px; }
+        ol { list-style-type: upper-roman; padding-left: 20px; margin-bottom: 10px; }
+
+        form { margin-top: 20px; }
+
+        input[type="text"],
+        input[type="email"] {
+            display: block;
+            width: 300px;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        input[type="submit"] {
+            padding: 10px 15px;
+            background-color: #006699;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover { background-color: #004466; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) { background-color: #e9e9e9; }
+
+        iframe {
+            width: 100%;
+            height: 400px;
+            border: 1px solid #999;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #ddd;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ══ BARRE DE NAVIGATION ══ -->
+    <nav id="navbar">
+        <button class="active" onclick="showSection('bienvenue', this)">🏠 Bienvenue</button>
+        <button onclick="showSection('dashboard', this)">📊 Dashboard</button>
+        <button onclick="showSection('carte', this)">🗺️ Carte interactive</button>
+    </nav>
+
+    <div class="page-wrap">
+
+        <header>
+            <h1>Plateforme de visualisation des structures de santé de Dakar</h1>
+        </header>
+
+        <!-- SECTION BIENVENUE -->
+        <section id="bienvenue" class="active">
+             <h2>Bienvenue</h2>
+           <p> Cette plateforme permet de visualiser et d'explorer les <span class="highlight">structures de santé de la région de Dakar</span>. Elle met à disposition des informations géographiques facilitant l'analyse de la répartition spatiale des établissements sanitaires tels que les hôpitaux, centres de santé, postes de santé et cliniques. </p> <p> Les données présentées contribuent à l'amélioration de la planification sanitaire, de l'accessibilité aux soins et de la prise de décision territoriale dans le domaine de la santé publique. </p> <img src="images/MSAS.png" alt="Exemple de carte placeholder"> <p> Consultez le portail officiel du Ministère de la Santé et de l'Action Sociale : <a href="https://www.sante.gouv.sn/" target="_blank"> Ministère de la Santé et de l'Action Sociale </a> </p> <div class="data-grid"> <div> <h3>Informations disponibles</h3> <ul> <li>Localisation des structures de santé</li> <li>Répartition par département et commune</li> <li>Visualisation cartographique interactive</li> <li>Analyse de la couverture sanitaire</li> </ul> <h3>Fonctionnalités de la plateforme</h3> <ol> <li>Consultation de la carte interactive</li> <li>Recherche d'une structure de santé</li> <li>Visualisation des indicateurs sanitaires</li> </ol> </div> <div> <h3>Rechercher une structure de santé</h3> <form> <label style="font-weight: 500;"> Nom de la structure </label> <input type="text" placeholder="Ex : Hôpital Principal, Centre de Santé de Rufisque"> <label style="font-weight: 500;"> Adresse e-mail </label> <input type="email" placeholder="exemple@domaine.com"> <input type="submit" value="Recevoir les informations"> </form> </div> </div> <h3>Exemples de structures de santé de Dakar</h3> <table> <thead> <tr> <th>Structure de santé</th> <th>Type</th> <th>Département</th> </tr> </thead> <tbody> <tr> <td>Hôpital Principal de Dakar</td> <td>Hôpital</td> <td>Dakar</td> </tr> <tr> <td>Hôpital Aristide Le Dantec</td> <td>Hôpital</td> <td>Dakar</td> </tr> <tr> <td>Hôpital Fann</td> <td>Centre Hospitalier Universitaire</td> <td>Dakar</td> </tr> <tr> <td>Centre de Santé de Guédiawaye</td> <td>Centre de santé</td> <td>Guédiawaye</td> </tr> <tr> <td>Centre de Santé de Rufisque</td> <td>Centre de santé</td> <td>Rufisque</td> </tr> </tbody> </table>
+
+            <footer>© 2026 - Master Géomatique</footer>
+        </section>
+
+        <!-- SECTION DASHBOARD -->
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+            <p>Le tableau de bord ci-dessous permet de visualiser des indicateurs géospatiaux.</p>
+            <iframe src="" title="Dashboard"></iframe>
+            <footer>© 2026 - Master Géomatique</footer>
+        </section>
+
+        <!-- SECTION CARTE -->
+        <section id="carte">
+            <h2>Carte interactive</h2>
+            <p>Cette carte a été exportée depuis QGIS avec l'extension QGIS2Web.</p>
+            <iframe src="qgis2web/index.html" title="Carte interactive"></iframe>
+            <footer>© 2026 - Master Géomatique</footer>
+        </section>
+
+    </div>
+
+    <script>
+        function showSection(id, btn) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('#navbar button').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
